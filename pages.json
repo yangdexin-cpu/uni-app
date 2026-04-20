@@ -346,6 +346,18 @@
 					"style":{
 						"navigationBarTitleText":"查看物流"
 					}
+				},
+				{
+					"path":"pages/seckill/index",
+					"style":{
+						"navigationBarTitleText":"限时秒杀"
+					}
+				},
+				{
+					"path":"pages/seckill-detail/index",
+					"style":{
+						"navigationBarTitleText":"秒杀详情"
+					}
 				}
 			]
 		}

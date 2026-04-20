@@ -261,3 +261,15 @@ export function Private_store (data){
 export function codePicture (data){
 	return request(data,'/smallroutine/Appregister/codePicture').then(res=>res)
 }
+
+export function seckillList (data) {
+	return request(data, '/smallroutine/Reward/seckill_list').then(res => res)
+}
+
+export function seckillDetail (data) {
+	return request(data, '/smallroutine/Reward/seckill_detail').then(res => res)
+}
+
+export function seckillBuy (data) {
+	return request(data, '/smallroutine/Reward/seckill_buy').then(res => res)
+}

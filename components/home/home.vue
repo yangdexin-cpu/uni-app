@@ -11,6 +11,8 @@
 			<category-nav v-if="item.name === 'category'" :data="item"></category-nav>
 			<!-- 通知 -->
 			<notice v-if="item.name === 'textPmd'" :data="item"></notice>
+			<!-- 秒杀模块 -->
+			<seckill v-if="item.name === 'seckill'" :data="item"></seckill>
 			<!-- 商品列表 -->
 			<product-list v-if="item.name === 'product_list'" :data="item"></product-list>
 			<!-- 橱窗二图 -->
@@ -46,6 +48,7 @@
 			<!-- 文章专区 -->
 			<text-section v-if="item.name === 'text_section'"></text-section>			
 		</block>
+		<seckill :data="seckillData" v-if="!hasSeckillModule"></seckill>
 		<view class='liubai'></view>
 	</view>
 </template>
@@ -73,12 +76,26 @@
 	import VideoSection from '@/components/home/children/videosection.vue'
 	import TextSection from '@/components/home/children/textsection.vue'
 	import ImageAd from '@/components/home/children/image_ad.vue'
+	import Seckill from '@/components/home/children/seckill.vue'
 	export default {
 		name: "home",
 		props: {
 			data: {
 				type: Array,
 				required: true
+			}
+		},
+		data() {
+			return {
+				seckillData: {
+					name: 'seckill',
+					title: '限时秒杀'
+				}
+			}
+		},
+		computed: {
+			hasSeckillModule() {
+				return this.data.some(item => item.name === 'seckill')
 			}
 		},
 		components: {
@@ -103,7 +120,8 @@
 			RightTabBar,
 			VideoSection,
 			TextSection,
-			ImageAd
+			ImageAd,
+			seckill: Seckill
 			
 		}
 	}
